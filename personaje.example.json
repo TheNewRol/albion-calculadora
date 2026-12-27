@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "refinado": {
+    "Cuero": {
+      "tier": null,
+      "maestria": 0,
+      "especializacion": {
+        "T4": 0,
+        "T5": 0,
+        "T6": 0,
+        "T7": 0,
+        "T8": 0
+      }
+    },
+    "Madera": {
+      "tier": null,
+      "maestria": 0,
+      "especializacion": {
+        "T4": 0,
+        "T5": 0,
+        "T6": 0,
+        "T7": 0,
+        "T8": 0
+      }
+    },
+    "Metal": {
+      "tier": null,
+      "maestria": 0,
+      "especializacion": {
+        "T4": 0,
+        "T5": 0,
+        "T6": 0,
+        "T7": 0,
+        "T8": 0
+      }
+    },
+    "Piedra": {
+      "tier": null,
+      "maestria": 0,
+      "especializacion": {
+        "T4": 0,
+        "T5": 0,
+        "T6": 0,
+        "T7": 0,
+        "T8": 0
+      }
+    },
+    "Tela": {
+      "tier": null,
+      "maestria": 0,
+      "especializacion": {
+        "T4": 0,
+        "T5": 0,
+        "T6": 0,
+        "T7": 0,
+        "T8": 0
+      }
+    }
+  },
+  "fabricacion": {
+    "Bastones arcanos": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Hachas": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Bolsas": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {
+        "BAG": 0
+      }
+    },
+    "Arcos": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Capas": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {
+        "CAPE": 0
+      }
+    },
+    "Túnica de tela": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Capirote de tela": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Sandalias de tela": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Ballestas": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Bastones malditos": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Dagas": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Bastones de fuego": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Bastones de escarcha": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Equipo de recolector": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Martillos": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Bastones sagrados": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Guanteletes": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Chaqueta de cuero": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Capucha de cuero": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Zapatos de cuero": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Mazas": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Bastones de naturaleza": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Mano secundaria": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Armadura de placas": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Casco de placas": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Botas de placas": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Varas": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Bastones cambiaformas": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Lanzas": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Espadas": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    },
+    "Herramientas": {
+      "tier": null,
+      "maestria": 0,
+      "objetos": {}
+    }
+  }
+}
