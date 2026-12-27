@@ -157,4 +157,15 @@ const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerC
 drawCfg();draw();autoLoadCfg();
 (function(){const h=new URLSearchParams(location.hash.slice(1));if(![...h.keys()].length)return;const o={},bad=[];h.forEach((v,k)=>{if(k==="tab"||k==="auto")return;try{albion.set({[k]:v})}catch(e){bad.push(e.message)}});
  const t=h.get("tab");if(t&&TABS().some(x=>x[0]===t)){tab=t;draw()}if(bad.length)status(bad.join(" · "));if(h.get("auto")==="1")$("#go")?.click()})();
+/* ---------- instalar como app (solo cuando se sirve por web) ---------- */
+(function(){
+ if(!/^https?:/.test(location.protocol))return;
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+ if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)return;
+ const box=$("#install");
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();box.innerHTML="<button>📲 Instalar app</button>";box.hidden=false;
+  box.firstChild.onclick=async()=>{box.hidden=true;e.prompt();await e.userChoice}});
+ addEventListener("appinstalled",()=>box.hidden=true);
+ if(/iphone|ipad|ipod/i.test(navigator.userAgent)){box.innerHTML='<span class="m">Para instalarla: en Safari pulsa Compartir y luego «Añadir a pantalla de inicio».</span>';box.hidden=false}
+})();
 </script></body></html>

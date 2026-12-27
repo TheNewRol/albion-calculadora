@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Albion: qué me renta</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14161b">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Qué me renta">
 <style>
 :root{--bg:#14161b;--card:#1d2028;--hi:#272b35;--line:#343946;--tx:#ecebe6;--mut:#a3a9b5;--acc:#e0a840;--ok:#5cc489;--bad:#e8807a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif}
@@ -31,7 +36,7 @@ label{min-width:0;max-width:100%}select{max-width:100%}.tag{align-self:flex-star
  .stack tr:first-child{display:none}.stack tr{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}
  .stack td{border:0;padding:2px;text-align:left}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}.stack input{width:100%}}
 </style></head><body>
-<div class="wrap"><h1>Albion: qué me renta</h1><section class="card" id="cfg" aria-label="Tu personaje"></section><nav id="tabs"></nav><p class="m" id="status" role="status" aria-live="polite"></p><main id="view"></main></div>
+<div class="wrap"><h1>Albion: qué me renta</h1><p id="install" hidden></p><section class="card" id="cfg" aria-label="Tu personaje"></section><nav id="tabs"></nav><p class="m" id="status" role="status" aria-live="polite"></p><main id="view"></main></div>
 <dialog id="detail"></dialog><div id="toast" role="status"></div>
 <script>
 const D=/*DATA*/;
