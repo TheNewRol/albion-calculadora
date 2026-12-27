@@ -20,8 +20,8 @@ También puedes descargar `index.html` y abrirlo en tu equipo. En ambos casos ne
 
 Abre la web en el móvil y:
 
-- **Android (Chrome):** pulsa **Instalar app**, o el menú ⋮ → *Añadir a pantalla de inicio*.
-- **iPhone / iPad (Safari):** botón Compartir → *Añadir a pantalla de inicio*.
+- **Android (Chrome):** pulsa **Instalar app**, o el menú ⋮ → _Añadir a pantalla de inicio_.
+- **iPhone / iPad (Safari):** botón Compartir → _Añadir a pantalla de inicio_.
 
 Se abre a pantalla completa, con su icono. Abre sin conexión, pero para ver precios necesita internet.
 
@@ -31,13 +31,16 @@ Copia `personaje.example.json` como `personaje.json`, rellénalo y cárgalo desd
 
 No publiques tu `personaje.json` si no quieres que se vea (ya está en `.gitignore`).
 
-## Generar la app
+## Desarrollar
 
 ```bash
-python3 build.py
+npm ci            # herramientas de desarrollo (la app no lleva librerías)
+python3 build.py  # genera index.html a partir de src/ y data/
+npm run check     # formato, arquitectura, build y tests
 ```
 
-Descarga los datos del juego (unos 40 MB, se guardan en `.cache/`) y crea `index.html` a partir de `src/`. No necesita librerías externas.
+Reglas en [AGENTS.md](AGENTS.md) y diseño en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md). Tras un parche del juego,
+`python3 tools/update_data.py` actualiza las recetas.
 
 ## Limitaciones
 

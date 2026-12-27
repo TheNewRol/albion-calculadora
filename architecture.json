@@ -1,0 +1,97 @@
+{
+  "description": "Capas en orden de carga. Una capa solo ve lo que exponen las capas de 'uses'. Lo comprueba eslint.",
+  "layers": {
+    "shared": {
+      "uses": [],
+      "files": ["hooks", "storage", "game", "config"],
+      "exposes": [
+        "D",
+        "onInvalidate",
+        "invalidate",
+        "status",
+        "notify",
+        "store",
+        "N",
+        "fmt",
+        "HOST",
+        "CITIES",
+        "MODS",
+        "label",
+        "CAT",
+        "norm",
+        "CFG",
+        "S",
+        "focus",
+        "tax",
+        "SETUP",
+        "yld",
+        "cities",
+        "setCfg"
+      ]
+    },
+    "market": {
+      "uses": ["shared"],
+      "files": ["api", "prices"],
+      "exposes": ["P", "H", "loadPrices", "loadHist", "fresh", "buyP", "sellP", "buyMul", "netMul", "expireMarket"]
+    },
+    "crafting": {
+      "uses": ["shared", "market"],
+      "files": ["stock", "skills", "recipes", "calc"],
+      "exposes": [
+        "STOCK",
+        "saveStock",
+        "SK",
+        "saveSK",
+        "skilled",
+        "unlocked",
+        "specKey",
+        "focusCost",
+        "rrrOf",
+        "recipes",
+        "idsOf",
+        "saleOf",
+        "REFCITY",
+        "bestSet",
+        "catsOf",
+        "calc",
+        "analyze",
+        "sellDays",
+        "outUnits",
+        "maxFromStock",
+        "compute",
+        "src",
+        "prices"
+      ]
+    },
+    "operations": {
+      "uses": ["shared"],
+      "files": ["model"],
+      "exposes": ["OPS", "saveOps", "addOp", "netOf", "realGain", "expectedPart"]
+    },
+    "planning": {
+      "uses": ["shared", "market", "crafting"],
+      "files": ["planner"],
+      "exposes": ["withS", "SPEED", "ANY", "PL", "routes", "savePL", "planSet", "planRoutes", "resetRoutes"]
+    },
+    "character": {
+      "uses": ["shared", "crafting"],
+      "files": ["config-file"],
+      "exposes": ["PJFILE", "skillsToCfg", "pjNote", "loadCfgText"]
+    },
+    "ui": {
+      "uses": ["shared", "market", "crafting", "operations", "planning", "character"],
+      "files": [
+        "state",
+        "feedback",
+        "operations-view",
+        "plan-view",
+        "results-view",
+        "detail-view",
+        "character-view",
+        "shell",
+        "boot"
+      ],
+      "exposes": []
+    }
+  }
+}

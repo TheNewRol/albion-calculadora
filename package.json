@@ -1,0 +1,20 @@
+{
+  "name": "albion-calculadora",
+  "private": true,
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "build": "python3 build.py",
+    "lint": "eslint src tests",
+    "format": "prettier --write src tests eslint.config.mjs",
+    "check": "prettier --check src tests eslint.config.mjs && eslint src tests && python3 build.py && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "acorn": "8.19.2",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3"
+  },
+  "prettier": {
+    "printWidth": 120
+  }
+}
