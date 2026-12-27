@@ -12,7 +12,9 @@ Calculadora para **Albion Online** que te dice qué comprar, qué fabricar y dó
 
 ## Cómo usarla
 
-Descarga `index.html` y ábrelo en el navegador. Necesita conexión para pedir los precios.
+**Ábrela en el navegador: https://thenewrol.github.io/albion-calculadora/**
+
+También puedes descargar `index.html` y abrirlo en tu equipo. En ambos casos necesita conexión para pedir los precios.
 
 ## Configurar tu personaje
 
