@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Albion: qué me renta</title>
+<style>
+:root{--bg:#14161b;--card:#1d2028;--hi:#272b35;--line:#343946;--tx:#ecebe6;--mut:#a3a9b5;--acc:#e0a840;--ok:#5cc489;--bad:#e8807a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:14px}h1{font-size:22px;margin:4px 0 10px}h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:16px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.g{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px}
+input,select{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:7px;padding:8px;font:inherit;min-height:40px}
+input[type=number]{width:130px}button{background:var(--hi);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer;font:inherit;min-height:40px}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.55;cursor:wait}button.go,button.on{background:var(--acc);color:#14161b;border-color:var(--acc);font-weight:600}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:10px}details .g{margin-top:10px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#tabs button{white-space:nowrap}#tabs .brk{flex-basis:100%}.route ul{margin:6px 0;padding-left:20px}.route li{margin:4px 0}.op h3{margin:8px 0}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:12px}
+.pick{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}.pick:first-child{border-color:var(--acc)}
+.pick b.big{font-size:24px;color:var(--ok)}.pick button{margin-top:auto}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}th{color:var(--mut);font-weight:500;font-size:13px}th[data-s]{cursor:pointer}
+tr.r{cursor:pointer}tr.r:hover,tr.r:focus{background:var(--hi)}.scroll{overflow-x:auto}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.m{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:0 8px;color:var(--mut);white-space:nowrap}.tag.w{color:var(--acc);border-color:var(--acc)}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:12px;width:min(720px,96vw);max-height:92vh;padding:18px}dialog::backdrop{background:#000a}
+.step{border-left:3px solid var(--acc);padding-left:12px;margin:14px 0}.total{font-size:18px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--acc);color:#14161b;padding:9px 16px;border-radius:8px;font-weight:600;display:none;z-index:9}
+.copybox{width:100%;height:160px}
+label{min-width:0;max-width:100%}select{max-width:100%}.tag{align-self:flex-start}
+@media (max-width:600px){
+ .hm{display:none}td,th{white-space:normal;padding:8px 4px}
+ .stack tr:first-child{display:none}.stack tr{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}
+ .stack td{border:0;padding:2px;text-align:left}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}.stack input{width:100%}}
+</style></head><body>
+<div class="wrap"><h1>Albion: qué me renta</h1><section class="card" id="cfg" aria-label="Tu personaje"></section><nav id="tabs"></nav><p class="m" id="status" role="status" aria-live="polite"></p><main id="view"></main></div>
+<dialog id="detail"></dialog><div id="toast" role="status"></div>
+<script>
+const D=/*DATA*/;
+const $=s=>document.querySelector(s), bare=i=>(D.N[i]||i).replace(/ \.\d$/,""), N=i=>(D.N[i]||i).replace(/ \.(\d)$/,(m,e)=>{const t=/^T(\d)/.exec(i);return t?` T${t[1]}.${e}`:m}), fmt=v=>v==null||!isFinite(v)?"—":Math.round(v).toLocaleString("es-ES");
+const HOST={europe:"https://europe.albion-online-data.com",west:"https://west.albion-online-data.com",east:"https://east.albion-online-data.com"};
+const CITIES=["Bridgewatch","Martlock","Lymhurst","Fort Sterling","Thetford","Caerleon","Brecilien"];
+const MODS={refine:"Refinado",craft:"Fabricación",enchant:"Encantamientos",artifact:"Artefactos",farm:"Cultivos",fish:"Pescadería"};
+const TIERS=["tRef","tCraft","tFarm","tFish"];
+const T8=[1,2,3,4,5,6,7,8], YN=["No","Sí"], MODE=["Con orden","Al instante"];
+/* [clave, etiqueta, tipo, opciones, por defecto, básico] */
+const CFG=[["premium","¿Tienes premium?","sel",YN,"No",1],["tier","Tu tier","sel",T8.slice(1),4,1],["capital","Plata para invertir","num",0,1000000,1],["city","Dónde compras y vendes","sel",["Todas las reales",...CITIES],"Todas las reales",1],
+["server","Servidor","sel",Object.keys(HOST),"europe"],["focus","Usar foco (solo premium)","sel",YN,"No"],["tRef","Tier refinado","sel",T8.slice(1),4],["tCraft","Tier fabricación","sel",T8.slice(1),4],["tFarm","Tier granja","sel",T8,4],["tFish","Tier pesca","sel",T8,4],
+["plots","Parcelas","num",0,1],["yield","Cosecha por semilla (0 = auto)","num",0,0],["fee","Tasa de estación por 100","num",0,360],["buy","Cómo compras","sel",MODE,"Con orden"],["sell","Cómo vendes","sel",MODE,"Con orden"],
+["hours","Precios de hace como mucho (h)","num",0,12],["share","% de las ventas del día que copas","num",0,20],["minvol","Ventas/día mínimas","num",0,5]];
+let S={};try{S=JSON.parse(localStorage.getItem("albion-cfg"))||{}}catch(e){}
+CFG.forEach(c=>{if(S[c[0]]===undefined)S[c[0]]=c[4]});
+const prem=()=>S.premium==="Sí", focus=()=>prem()&&S.focus==="Sí", tax=()=>prem()?.04:.08, SETUP=.025;
+const rrrRef=()=>S.nobonus?(focus()?.435:.152):focus()?.539:.367, rrrCraft=()=>focus()?.435:.152;
+const yld=()=>+S.yield||(prem()?9:4.5);
+const cities=()=>S.city==="Todas las reales"?CITIES.filter(c=>c!=="Caerleon"):[S.city];
+let P={},H={},tab="plan",results={},filt={},sortKey="day",query="";
+function saveCfg(){try{localStorage.setItem("albion-cfg",JSON.stringify(S))}catch(e){}}
