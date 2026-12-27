@@ -5,7 +5,7 @@ Calculadora para **Albion Online** que te dice qué comprar, qué fabricar y dó
 ## Qué hace
 
 - **Plan de hoy:** hasta 3 rutas (refinado, capas, bolsas, encantamientos y, si viajas, comercio entre ciudades) según tu plata y tu ciudad.
-- **Mi personaje:** tier, maestría y especialización.
+- **Mi personaje:** tier, especialización y, al fabricar, maestría.
 - **Mis operaciones:** lo que has comprado y el beneficio real.
 - **Calculadora avanzada:** refinado, fabricación, encantamientos, artefactos, cultivos y pescadería.
 - Histórico de 30 días con aviso de picos de precio y tiempo estimado de venta.

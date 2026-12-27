@@ -3,7 +3,6 @@
   "refinado": {
     "Cuero": {
       "tier": null,
-      "maestria": 0,
       "especializacion": {
         "T4": 0,
         "T5": 0,
@@ -14,7 +13,6 @@
     },
     "Madera": {
       "tier": null,
-      "maestria": 0,
       "especializacion": {
         "T4": 0,
         "T5": 0,
@@ -25,7 +23,6 @@
     },
     "Metal": {
       "tier": null,
-      "maestria": 0,
       "especializacion": {
         "T4": 0,
         "T5": 0,
@@ -36,7 +33,6 @@
     },
     "Piedra": {
       "tier": null,
-      "maestria": 0,
       "especializacion": {
         "T4": 0,
         "T5": 0,
@@ -47,7 +43,6 @@
     },
     "Tela": {
       "tier": null,
-      "maestria": 0,
       "especializacion": {
         "T4": 0,
         "T5": 0,
