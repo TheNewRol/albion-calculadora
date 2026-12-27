@@ -16,6 +16,15 @@ Calculadora para **Albion Online** que te dice qué comprar, qué fabricar y dó
 
 También puedes descargar `index.html` y abrirlo en tu equipo. En ambos casos necesita conexión para pedir los precios.
 
+## Instalarla en el móvil
+
+Abre la web en el móvil y:
+
+- **Android (Chrome):** pulsa **Instalar app**, o el menú ⋮ → *Añadir a pantalla de inicio*.
+- **iPhone / iPad (Safari):** botón Compartir → *Añadir a pantalla de inicio*.
+
+Se abre a pantalla completa, con su icono. Abre sin conexión, pero para ver precios necesita internet.
+
 ## Configurar tu personaje
 
 Copia `personaje.example.json` como `personaje.json`, rellénalo y cárgalo desde la pestaña **Mi personaje**. Si sirves la app por HTTP y dejas `personaje.json` en la misma carpeta, se carga solo.
