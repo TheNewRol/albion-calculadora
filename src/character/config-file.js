@@ -8,7 +8,7 @@ function skillsToCfg() {
     out[sec] = {};
     for (const c of catsOf(m)) {
       const sp = SK.s[c] || {},
-        o = { tier: SK.tier[c] ?? null, maestria: SK.m[c] || 0 };
+        o = { tier: SK.tier[c] ?? null, ...(m === "craft" ? { maestria: SK.m[c] || 0 } : {}) };
       if (m === "refine") o.especializacion = Object.fromEntries([4, 5, 6, 7, 8].map((n) => ["T" + n, sp[n] || 0]));
       else o.objetos = { ...(c === "cape" ? { CAPE: 0 } : c === "bag" ? { BAG: 0 } : {}), ...sp };
       out[sec][CAT[c] || c] = o;
@@ -46,7 +46,8 @@ function cfgToSkills(cfg) {
         if ([0, 2, 3, 4, 5, 6, 7, 8].includes(o.tier)) next.tier[c] = o.tier;
         else bad.push(name + ": tier debe ser null, 0 o de 2 a 8");
       }
-      const mm = lvl(o.maestria, name + ": maestria");
+      /* los archivos antiguos traen maestria en el refinado: se ignora */
+      const mm = m === "craft" ? lvl(o.maestria, name + ": maestria") : 0;
       if (mm) next.m[c] = mm;
       for (const [k, v] of Object.entries((m === "refine" ? o.especializacion : o.objetos) || {})) {
         const key = m === "refine" ? k.replace(/^T/i, "") : k.toUpperCase();
