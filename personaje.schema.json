@@ -21,7 +21,7 @@
       "type": "object",
       "properties": {
         "tier": { "$ref": "#/$defs/tier" },
-        "maestria": { "$ref": "#/$defs/nivel" },
+        "maestria": { "description": "Obsoleto: el refinado no tiene maestría y se ignora." },
         "especializacion": { "type": "object", "additionalProperties": { "$ref": "#/$defs/nivel" } }
       }
     },

@@ -304,6 +304,65 @@
           width: 100%;
         }
       }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+        gap: 8px;
+        align-items: start;
+      }
+      .skill {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .skill summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 10px;
+        align-items: center;
+        min-height: 48px;
+        margin: 0;
+        padding: 8px 12px;
+        font-size: 15px;
+        color: var(--tx);
+      }
+      .skill summary::before {
+        content: "▸";
+        color: var(--mut);
+      }
+      .skill[open] summary::before {
+        content: "▾";
+      }
+      .skill .body {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 0 12px 12px;
+      }
+      .skill .body p {
+        margin: 0;
+      }
+      .specs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .specs input {
+        width: 100%;
+        text-align: center;
+        padding: 8px 2px;
+      }
+      .specs input {
+        appearance: textfield;
+        -moz-appearance: textfield;
+      }
+      .specs input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+      }
     </style>
   </head>
   <body>

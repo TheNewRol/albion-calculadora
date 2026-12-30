@@ -66,10 +66,10 @@ test("Mi personaje: guardar y volver a cargar da lo mismo", () => {
 
 test("Mi personaje: un archivo con errores o de otra versión no cambia nada", () => {
   const { run } = load();
-  run(`loadCfgText(JSON.stringify({refinado:{Cuero:{maestria:30}}}))`);
-  for (const bad of [{ refinado: { Cuero: { maestria: 500 } } }, { version: 2, refinado: {} }, {}])
+  run(`loadCfgText(JSON.stringify({fabricacion:{Arcos:{maestria:30}}}))`);
+  for (const bad of [{ fabricacion: { Arcos: { maestria: 500 } } }, { version: 2, refinado: {} }, {}])
     assert.equal(run(`loadCfgText(${JSON.stringify(JSON.stringify(bad))})`), false, JSON.stringify(bad));
-  assert.equal(run("SK.m.Cuero"), 30);
+  assert.equal(run("SK.m.bow"), 30);
 });
 
 test("el archivo de ejemplo se puede cargar", async () => {
@@ -85,4 +85,12 @@ test("mis operaciones: beneficio real de la parte vendida", () => {
   run(`Object.assign(OPS[0],{sold:5,income:920})`);
   assert.equal(run("realGain(OPS[0])"), 420);
   assert.equal(JSON.parse(storage["albion-ops"]).length, 1);
+});
+
+test("el refinado no tiene maestría: ni reduce el foco ni se guarda", () => {
+  const { run } = load({ storage: { "albion-skills": JSON.stringify({ m: { Cuero: 100 } }) } });
+  assert.equal(run(`focusCost(${LEATHER})`), run(`${LEATHER}.f`));
+  assert.equal(run(`loadCfgText(JSON.stringify({refinado:{Cuero:{maestria:500}}}))`), true);
+  assert.equal(run("skillsToCfg().refinado.Cuero.maestria"), undefined);
+  assert.equal(run("skillsToCfg().fabricacion.Arcos.maestria"), 0);
 });
